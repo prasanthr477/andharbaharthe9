@@ -1,0 +1,411 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+#gameContainer {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+/* First Screen */
+#firstScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#firstScreen h2 {
+    color: #ffcc00;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+#firstScreen h3 {
+    color: #4dff4d;
+    font-size: 1.5rem;
+    margin-top: 30px;
+}
+
+#firstScreen h4 {
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+#startButton {
+    background: linear-gradient(45deg, #ff3366, #ffcc00);
+    color: #000;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+}
+
+#startButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.8);
+}
+
+/* Game Status */
+#gameStatus {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 18px;
+    color: #FFF;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 10;
+}
+
+#winHistory {
+    font-family: monospace;
+    font-size: 16px;
+}
+
+/* Game Area */
+#gameArea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.gameSection {
+    width: 35%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gameSection h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.8rem;
+    color: #ffcc00;
+}
+
+.cardStack {
+    width: 100%;
+    height: 85%;
+    background: rgba(0, 100, 0, 0.3);
+    border-radius: 10px;
+    position: relative;
+    border: 2px solid #00cc66;
+    box-shadow: 0 0 15px rgba(0, 204, 102, 0.3);
+}
+
+#centerArea {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#jokerCardContainer {
+    width: 120px;
+    height: 170px;
+    margin-bottom: 30px;
+    perspective: 1000px;
+}
+
+#jokerCard {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    border: 2px solid #ffcc00;
+}
+
+#dealButton {
+    background: linear-gradient(45deg, #00cc66, #00ff99);
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 204, 102, 0.5);
+}
+
+#dealButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 204, 102, 0.8);
+}
+
+#dealButton:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Cards */
+.card {
+    position: absolute;
+    width: 80px;
+    height: 120px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+.card.red {
+    color: #ff3333;
+}
+
+.card.black {
+    color: #000;
+}
+
+.cardTop, .cardBottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cardBottom {
+    transform: rotate(180deg);
+}
+
+.cardCenter {
+    font-size: 24px;
+    align-self: center;
+    margin: auto;
+}
+
+/* Betting Area */
+#bettingArea {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    background: rgba(30, 30, 50, 0.8);
+    padding: 15px;
+    border-top: 2px solid #ffcc00;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.betSide {
+    text-align: center;
+    margin: 0 10px;
+}
+
+.betSide h4 {
+    margin: 0 0 10px 0;
+    color: #ffcc00;
+}
+
+.betButton {
+    background: linear-gradient(45deg, #ff3366, #ff9933);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.betButton:hover {
+    transform: scale(1.05);
+}
+
+.betButton.active {
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.8);
+}
+
+.amountButtons, .multiplierButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.amountButton, .multiplierButton {
+    background: linear-gradient(45deg, #3366ff, #66ccff);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.amountButton:hover, .multiplierButton:hover {
+    transform: scale(1.05);
+}
+
+.amountButton.active, .multiplierButton.active {
+    box-shadow: 0 0 10px rgba(51, 102, 255, 0.8);
+}
+
+#controlButtons {
+    display: flex;
+    align-items: flex-end;
+}
+
+#resetButton {
+    background: linear-gradient(45deg, #ff3300, #ff9966);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#resetButton:hover {
+    transform: scale(1.05);
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popupContent {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+}
+
+.popupContent h2 {
+    color: #ff3366;
+    margin-top: 0;
+}
+
+.popupContent p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+}
+
+#playAgainButton {
+    background: linear-gradient(45deg, #00cc66, #00ff99);
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#playAgainButton:hover {
+    transform: scale(1.05);
+}
+
+/* Mobile Controls */
+.mobile-only {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-only {
+        display: block;
+    }
+    
+    #mobileJoystick {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        border: 2px solid #ffcc00;
+    }
+    
+    #mobileActionButtons {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+    }
+    
+    #mobileDealButton {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #00cc66, #00ff99);
+        border: none;
+        color: #000;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(0, 204, 102, 0.5);
+    }
+    
+    #gameArea {
+        height: 50%;
+    }
+    
+    .gameSection {
+        width: 40%;
+    }
+    
+    #centerArea {
+        width: 20%;
+    }
+    
+    #bettingArea {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .betSide, .amountButtons, .multiplierButtons {
+        margin: 5px 0;
+    }
+}

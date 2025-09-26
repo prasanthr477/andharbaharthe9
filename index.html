@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost - Andhar Bahar Game</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- First Screen -->
+        <div id="firstScreen">
+            <h2 style="width: 100%; text-align: center; margin: 0 0 20px;">Ghost - Andhar Bahar</h2>
+            
+            <h3 style="width: 80%; text-align: left; margin: 0 auto 10px;">Game Introduction</h3>
+            <h4 style="width: 80%; text-align: left; margin: 0 auto 20px;">
+                Ghost is a thrilling card game based on the traditional Andhar Bahar. Predict which side (Andhar or Bahar) will win by placing your bets. The game features realistic card mechanics and exciting gameplay.
+            </h4>
+            
+            <h3 style="width: 80%; text-align: left; margin: 0 auto 10px;">Gameplay</h3>
+            <h4 style="width: 80%; text-align: left; margin: 0 auto 20px;">
+                1. Place your bets on either Andhar or Bahar<br>
+                2. Choose your bet amount and multiplier<br>
+                3. Click "Deal Cards" to start the round<br>
+                4. Cards are dealt alternately to both sides<br>
+                5. The side that gets the matching rank card wins<br>
+                6. Win history shows as 'A' for Andhar and 'B' for Bahar
+            </h4>
+            
+            <button id="startButton">Start Game</button>
+        </div>
+
+        <!-- Second Screen -->
+        <div id="secondScreen" style="display: none;">
+            <!-- Game Status -->
+            <div id="gameStatus">
+                <div>Balance: <span id="balance">₹20,00,000</span></div>
+                <div>Current Bet: <span id="currentBet">₹0</span></div>
+                <div>Win History: <span id="winHistory"></span></div>
+            </div>
+
+            <!-- Game Area -->
+            <div id="gameArea">
+                <div id="andharSection" class="gameSection">
+                    <h3>Andhar</h3>
+                    <div id="andharCards" class="cardStack"></div>
+                </div>
+                
+                <div id="centerArea">
+                    <div id="jokerCardContainer">
+                        <div id="jokerCard" class="card"></div>
+                    </div>
+                    <button id="dealButton">Deal Cards</button>
+                </div>
+                
+                <div id="baharSection" class="gameSection">
+                    <h3>Bahar</h3>
+                    <div id="baharCards" class="cardStack"></div>
+                </div>
+            </div>
+
+            <!-- Betting Area -->
+            <div id="bettingArea">
+                <div id="betSelection">
+                    <div class="betSide">
+                        <h4>Andhar</h4>
+                        <button class="betButton" data-side="andhar">Bet</button>
+                    </div>
+                    <div class="betSide">
+                        <h4>Bahar</h4>
+                        <button class="betButton" data-side="bahar">Bet</button>
+                    </div>
+                </div>
+                
+                <div id="amountSelection">
+                    <h4>Bet Amounts</h4>
+                    <div class="amountButtons">
+                        <button class="amountButton" data-amount="100">100</button>
+                        <button class="amountButton" data-amount="1000">1K</button>
+                        <button class="amountButton" data-amount="10000">10K</button>
+                        <button class="amountButton" data-amount="100000">1L</button>
+                    </div>
+                </div>
+                
+                <div id="multiplierSelection">
+                    <h4>Multipliers</h4>
+                    <div class="multiplierButtons">
+                        <button class="multiplierButton" data-multiplier="1">1x</button>
+                        <button class="multiplierButton" data-multiplier="2">2x</button>
+                        <button class="multiplierButton" data-multiplier="3">3x</button>
+                        <button class="multiplierButton" data-multiplier="4">4x</button>
+                        <button class="multiplierButton" data-multiplier="5">5x</button>
+                        <button class="multiplierButton" data-multiplier="6">6x</button>
+                        <button class="multiplierButton" data-multiplier="7">7x</button>
+                        <button class="multiplierButton" data-multiplier="8">8x</button>
+                        <button class="multiplierButton" data-multiplier="9">9x</button>
+                        <button class="multiplierButton" data-multiplier="10">10x</button>
+                    </div>
+                </div>
+                
+                <div id="controlButtons">
+                    <button id="resetButton">Reset Game</button>
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
+            <div id="mobileControls" class="mobile-only">
+                <div id="mobileJoystick"></div>
+                <div id="mobileActionButtons">
+                    <button id="mobileDealButton">Deal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Popup -->
+        <div id="gameOverPopup" class="popup" style="display: none;">
+            <div class="popupContent">
+                <h2>Game Over</h2>
+                <p>You've run out of money!</p>
+                <button id="playAgainButton">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
